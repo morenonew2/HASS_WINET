@@ -45,6 +45,14 @@ CLOUD_STATUS = {
 }
 
 
+
+def _normalize_power(value: int | None) -> int | None:
+    """Alcune schede restituiscono la potenza con un offset di 128 (129 = livello 1)."""
+    if value is not None and 129 <= value <= 137:
+        return value - 128
+    return value
+
+
 class WinetApiError(Exception):
     """Errore di comunicazione con la stufa."""
 
@@ -157,7 +165,7 @@ class WinetLocalApi(WinetApi):
         return WinetData(
             status=LOCAL_STATUS.get(_to_int(raw.get("status")), STATUS_UNKNOWN),
             description=raw.get("description"),
-            power=_to_int(raw.get("power")),
+            power=_normalize_power(_to_int(raw.get("power"))),
             air_temp=_to_float(raw.get("air"), 2),
             air_setpoint=_to_float(raw.get("setAir"), 2),
             water_temp=_to_float(raw.get("water")),
@@ -214,7 +222,7 @@ class WinetCloudApi(WinetApi):
 
         return WinetData(
             status=CLOUD_STATUS.get(_to_int(status_raw.get("Status")), STATUS_UNKNOWN),
-            power=_to_int(result(power_raw)),
+            power=_normalize_power(_to_int(result(power_raw))),
             air_temp=_to_float(result(air_raw)),
             air_setpoint=_to_float(result(set_raw)),
         )

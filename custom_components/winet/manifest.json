@@ -1,0 +1,18 @@
+{
+  "domain": "winet",
+  "name": "WINET (Stufasmart)",
+  "codeowners": [
+    "@morenonew2"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/morenonew2/HASS_WINET",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/morenonew2/HASS_WINET/issues",
+  "requirements": [],
+  "version": "1.0.3"
+}

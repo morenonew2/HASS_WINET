@@ -88,16 +88,31 @@ I numeri sono i codici restituiti dalla scheda o dal cloud.
 
 ## Card
 
-Aggiungi una scheda alla dashboard → **Manuale** e incolla:
+La card è inclusa e si registra da sola. Aggiungila dalla dashboard con **Aggiungi scheda → WINET**: si apre l'editor visuale, dove scegli stufa, **stile** e opzioni senza scrivere YAML.
+
+### Due stili
+
+| `style: classico` | `style: tecnico` (default) |
+|---|---|
+| ![Stile classico](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-classico.png) | ![Stile tecnico](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-locale.png) |
+| Segue il tema chiaro/scuro di Home Assistant. Stufa a pellet disegnata, con fiamma animata che cambia con stato e potenza | Pannello scuro in stile HUD |
+
+Nello stile classico la fiamma si spegne a stufa ferma, è piccola in attesa fiamma e stand-by, cresce con la potenza e diventa un bagliore rosso in caso di allarme.
+
+![Stati dello stile classico](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/stati-classico.png)
+
+Da YAML:
 
 ```yaml
 type: custom:winet-card
+style: classico
 ```
 
 Se hai più di una stufa, indica quale:
 
 ```yaml
 type: custom:winet-card
+style: classico
 entity: climate.winet_cloud
 name: Stufa sala
 ```
@@ -105,8 +120,9 @@ name: Stufa sala
 | Opzione | Descrizione |
 |---|---|
 | `entity` | Entità `climate` della stufa. Facoltativa: senza, usa la prima stufa WINET trovata |
+| `style` | `tecnico` (default) o `classico` |
 | `name` | Titolo della card |
-| `show_image` | `true` mostra la miniatura della stufa nell'intestazione |
+| `show_image` | `true` mostra la miniatura della stufa nell'intestazione (solo stile tecnico) |
 | `show_water` | `false` nasconde la temperatura acqua |
 | `confirm` | `false` toglie la conferma su accendi/spegni |
 

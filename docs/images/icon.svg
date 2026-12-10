@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3138"/><stop offset="1" stop-color="#14181c"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a727a"/><stop offset=".5" stop-color="#454c53"/><stop offset="1" stop-color="#2d3237"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ab"/><stop offset="1" stop-color="#5a626a"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ffc062" stop-opacity=".95"/><stop offset=".5" stop-color="#ff6a00" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e03000"/><stop offset=".55" stop-color="#ff6d00"/><stop offset="1" stop-color="#ffb300"/></linearGradient>
+    <linearGradient id="fm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd54f"/></linearGradient>
+    <linearGradient id="fc" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd54f"/><stop offset="1" stop-color="#fffbe8"/></linearGradient>
+    <clipPath id="win"><rect x="88" y="104" width="80" height="94" rx="9"/></clipPath>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+  <ellipse cx="128" cy="222" rx="96" ry="24" fill="url(#halo)"/>
+  <ellipse cx="128" cy="222" rx="66" ry="7" fill="#000" opacity=".35"/>
+  <rect x="82" y="212" width="18" height="10" rx="3" fill="#0e1114"/>
+  <rect x="156" y="212" width="18" height="10" rx="3" fill="#0e1114"/>
+  <rect x="68" y="66" width="120" height="152" rx="16" fill="url(#body)"/>
+  <rect x="72" y="72" width="5" height="140" rx="2.5" fill="#fff" opacity=".12"/>
+  <rect x="62" y="54" width="132" height="18" rx="9" fill="url(#cap)"/>
+  <rect x="96" y="36" width="64" height="20" rx="6" fill="#4a5158"/>
+  <rect x="112" y="43" width="32" height="5" rx="2.5" fill="#aab3bb"/>
+  <rect x="80" y="94" width="96" height="112" rx="13" fill="#20252a" stroke="#14171a" stroke-width="2"/>
+  <rect x="88" y="104" width="80" height="94" rx="9" fill="#0f0a08"/>
+  <g clip-path="url(#win)">
+    <rect x="88" y="104" width="80" height="94" fill="url(#glow)"/>
+    <rect x="88" y="186" width="80" height="12" fill="#221610"/>
+    <path d="M100,186 C96,170 104,160 108,148 C112,160 118,168 116,186Z" fill="url(#fo)"/>
+    <path d="M156,186 C160,170 152,160 148,148 C144,160 138,168 140,186Z" fill="url(#fo)"/>
+    <path d="M104,188 C98,160 120,146 128,112 C136,146 158,160 152,188 Q128,194 104,188Z" fill="url(#fo)"/>
+    <path d="M112,188 C108,164 124,152 128,128 C132,152 148,164 144,188 Q128,192 112,188Z" fill="url(#fm)"/>
+    <path d="M121,188 C120,172 126,166 128,150 C130,166 136,172 135,188 Q128,191 121,188Z" fill="url(#fc)"/>
+  </g>
+  <rect x="88" y="104" width="80" height="94" rx="9" fill="none" stroke="#0a0807" stroke-width="2"/>
+  <rect x="170" y="140" width="4" height="26" rx="2" fill="#aab3bb"/>
+</svg>

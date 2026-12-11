@@ -142,9 +142,12 @@ class WinetLocalApi(WinetApi):
     supports_water = True
     local_only_sensors = True
 
-    def __init__(self, session: aiohttp.ClientSession, host: str) -> None:
+    def __init__(self, session: aiohttp.ClientSession, host: str, power_offset: bool = False) -> None:
         super().__init__(session)
         self._base = f"http://{host}/api"
+        # Alcune schede (es. Micronova I023) usano 128 + livello quando il
+        # programmatore orario e' spento: scrivendo 1-5 il programmatore si accende.
+        self.power_offset = power_offset
 
     async def async_get_info(self) -> dict[str, Any]:
         """Legge id, mac e SSID della scheda."""
@@ -165,7 +168,7 @@ class WinetLocalApi(WinetApi):
         return WinetData(
             status=LOCAL_STATUS.get(_to_int(raw.get("status")), STATUS_UNKNOWN),
             description=raw.get("description"),
-            power=_normalize_power(_to_int(raw.get("power"))),
+            power=self._read_power(raw.get("power")),
             air_temp=_to_float(raw.get("air"), 2),
             air_setpoint=_to_float(raw.get("setAir"), 2),
             water_temp=_to_float(raw.get("water")),
@@ -180,8 +183,15 @@ class WinetLocalApi(WinetApi):
     async def async_turn_off(self) -> None:
         await self._request(f"{self._base}/status/0", parse=False)
 
+    def _read_power(self, value: Any) -> int | None:
+        raw = _to_int(value)
+        if raw is not None and 129 <= raw <= 137:
+            self.power_offset = True  # la scheda risponde con offset: scriviamo allo stesso modo
+        return _normalize_power(raw)
+
     async def async_set_power(self, power: int) -> None:
-        await self._request(f"{self._base}/power/{int(power)}", parse=False)
+        value = int(power) + (128 if self.power_offset else 0)
+        await self._request(f"{self._base}/power/{value}", parse=False)
 
     async def async_set_air_temp(self, temperature: float) -> None:
         # la scheda lavora in mezzi gradi

@@ -30,7 +30,7 @@
     "step": {
       "init": {
         "title": "WINET options",
-        "data": { "max_power": "Maximum selectable power (1-9)" }
+        "data": { "max_power": "Maximum selectable power (1-9)", "power_offset": "Send power with a 128 offset (avoids enabling the weekly timer; local API only)" }
       }
     }
   },

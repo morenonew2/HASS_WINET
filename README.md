@@ -177,6 +177,10 @@ logger:
     custom_components.winet: debug
 ```
 
+### Si attiva il programmatore orario quando cambio la potenza
+
+Su alcune schede (per esempio Micronova I023) la potenza viene restituita come 128 + livello (129–133 per 1–5) quando il programmatore orario è spento. Scrivere un valore semplice da 1 a 5 attiva invece il programmatore (`UT04 = on`). L'integrazione riconosce da sola la risposta con offset e scrive allo stesso modo. Se il programmatore è già attivo, spegnilo dal pannello della stufa (`UT04 = off`) oppure attiva l'opzione **Invia la potenza con offset 128** in *Dispositivi e servizi → WINET → Configura*. Vale solo per il collegamento locale.
+
 ## Dal vecchio package YAML
 
 Prima della versione 1.0.3 il repository conteneva un *package* YAML con una vista Lovelace da copiare a mano. Non è più mantenuto: con l'integrazione non servono più `rest`, `rest_command`, `input_*` né le automazioni del package. Se lo usi ancora, rimuovilo prima di aggiungere l'integrazione. Resta consultabile nella cronologia dei commit di questo repository.

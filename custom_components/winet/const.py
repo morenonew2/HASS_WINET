@@ -7,7 +7,7 @@ from datetime import timedelta
 DOMAIN = "winet"
 
 FRONTEND_URL = "/winet_static"
-CARD_VERSION = "1.1.2"
+CARD_VERSION = "1.1.3"
 
 CONF_MODE = "mode"
 MODE_LOCAL = "local"
@@ -15,6 +15,7 @@ MODE_CLOUD = "cloud"
 
 CONF_API_KEY = "api_key"
 CONF_MAX_POWER = "max_power"
+CONF_POWER_OFFSET = "power_offset"
 DEFAULT_MAX_POWER = 4
 
 SCAN_INTERVAL = timedelta(seconds=15)

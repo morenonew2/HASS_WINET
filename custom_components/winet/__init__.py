@@ -17,7 +17,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .api import WinetApi, WinetApiError, WinetCloudApi, WinetLocalApi
-from .const import CARD_VERSION, CONF_API_KEY, CONF_MODE, DOMAIN, FRONTEND_URL, MODE_CLOUD
+from .const import CARD_VERSION, CONF_API_KEY, CONF_MODE, CONF_POWER_OFFSET, DOMAIN, FRONTEND_URL, MODE_CLOUD
 from .coordinator import WinetCoordinator
 
 PLATFORMS = [Platform.SENSOR, Platform.SWITCH, Platform.CLIMATE, Platform.NUMBER]
@@ -56,7 +56,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: WinetConfigEntry) -> boo
     if entry.data[CONF_MODE] == MODE_CLOUD:
         api = WinetCloudApi(session, entry.data[CONF_API_KEY])
     else:
-        local = WinetLocalApi(session, entry.data[CONF_HOST])
+        local = WinetLocalApi(
+            session, entry.data[CONF_HOST], entry.options.get(CONF_POWER_OFFSET, False)
+        )
         try:
             info = await local.async_get_info()
         except WinetApiError:

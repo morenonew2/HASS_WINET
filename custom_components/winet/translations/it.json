@@ -30,7 +30,7 @@
     "step": {
       "init": {
         "title": "Opzioni WINET",
-        "data": { "max_power": "Potenza massima selezionabile (1-9)" }
+        "data": { "max_power": "Potenza massima selezionabile (1-9)", "power_offset": "Invia la potenza con offset 128 (evita di attivare il programmatore orario; solo API locale)" }
       }
     }
   },

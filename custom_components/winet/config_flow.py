@@ -21,6 +21,7 @@ from .const import (
     CONF_API_KEY,
     CONF_MAX_POWER,
     CONF_MODE,
+    CONF_POWER_OFFSET,
     DEFAULT_MAX_POWER,
     DOMAIN,
     MODE_CLOUD,
@@ -119,7 +120,11 @@ class WinetOptionsFlow(OptionsFlow):
                         default=self.config_entry.options.get(
                             CONF_MAX_POWER, DEFAULT_MAX_POWER
                         ),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=9))
+                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=9)),
+                    vol.Required(
+                        CONF_POWER_OFFSET,
+                        default=self.config_entry.options.get(CONF_POWER_OFFSET, False),
+                    ): bool,
                 }
             ),
         )

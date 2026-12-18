@@ -131,9 +131,6 @@ class WinetOptionsFlow(OptionsFlow):
                             CONF_MAX_POWER, DEFAULT_MAX_POWER
                         ),
                     ): vol.All(vol.Coerce(int), vol.Range(min=1, max=9)),
-                    vol.Required(
-                                            default=self.config_entry.options.get(CONF_POWER_OFFSET, False),
-                    ): bool,
                 }
             ),
         )

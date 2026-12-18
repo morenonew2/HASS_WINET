@@ -44,9 +44,20 @@ All'aggiunta scegli come è collegata la stufa.
 | Modalità | Cosa ti serve | Note |
 |---|---|---|
 | **Locale** | L'indirizzo IP della scheda WINET | La stufa deve rispondere da Home Assistant. Conviene riservare l'IP nel router, così non cambia. |
-| **Cloud** | La chiave API della tua stufa nel cloud WINET | Funziona anche fuori dalla rete di casa. |
+| **Cloud** | La chiave API della tua stufa nel cloud WINET ([dove trovarla](#dove-trovare-la-chiave-api-cloud)) | Funziona anche fuori dalla rete di casa. |
 
 Nelle opzioni dell'integrazione (**Configura**) puoi impostare la **potenza massima selezionabile** (1–9). Dipende dal modello: molte stufe arrivano a 4, altre a 9.
+
+### Dove trovare la chiave API cloud
+
+La chiave API la mette a disposizione il servizio cloud WINET, nell'applicazione web collegata al tuo account.
+
+1. Accedi su [www.cloudwinet.it](https://www.cloudwinet.it) con lo stesso account (gratuito) che usi per la stufa nell'app **WiNET+**. Se non ce l'hai, crealo e aggiungi il modulo con il suo numero seriale o MAC, scritti sull'etichetta del modulo.
+2. Nella pagina con l'**elenco dei dispositivi**, clicca sul **nome della tua stufa**.
+3. Nella pagina che si apre trovi la **chiave API** (una stringa lunga di lettere e numeri). Copiala.
+4. In Home Assistant: **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → WINET → Cloud** e incolla la chiave. Il campo è nascosto, come una password.
+
+La chiave dà accesso ai comandi della stufa: non condividerla né pubblicarla. Dove si trova è indicato nella [documentazione Stufasmart sui servizi API](https://stufasmart.it/documentazione-tecnica/servizi-api/).
 
 ## Entità
 
@@ -179,7 +190,7 @@ logger:
 
 ### Si attiva il programmatore orario quando cambio la potenza
 
-Su alcune schede (per esempio Micronova I023) la potenza viene restituita come 128 + livello (129–133 per 1–5) quando il programmatore orario è spento. Scrivere un valore semplice da 1 a 5 attiva invece il programmatore (`UT04 = on`). L'integrazione riconosce da sola la risposta con offset e scrive allo stesso modo. Se il programmatore è già attivo, spegnilo dal pannello della stufa (`UT04 = off`) oppure attiva l'opzione **Invia la potenza con offset 128** in *Dispositivi e servizi → WINET → Configura*. Vale solo per il collegamento locale.
+Su alcune schede (per esempio Micronova I023) la potenza viene letta come 128 + livello (129–133 per 1–5) quando il programmatore orario è spento, e l'integrazione la mostra da 1 a 5. Cambiando la potenza dall'API locale (`/api/power/N`, l'unico comando documentato da Stufasmart, valori 1–5) la scheda può però attivare il programmatore orario (`UT04 = on`): succede anche con l'app ufficiale se si scrive il valore semplice. La stufa varia comunque la potenza. Per spegnere il programmatore usa il pannello della stufa (`UT04 = off`). Il problema è nel comportamento della scheda e va segnalato a Stufasmart.
 
 ## Dal vecchio package YAML
 

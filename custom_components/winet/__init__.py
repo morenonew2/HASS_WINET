@@ -12,12 +12,15 @@ from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from .api import WinetApi, WinetApiError, WinetCloudApi, WinetLocalApi
-from .const import CARD_VERSION, CONF_API_KEY, CONF_MODE, CONF_POWER_OFFSET, DOMAIN, FRONTEND_URL, MODE_CLOUD
+from .api import WinetApi, WinetApiError, WinetCloudApi, WinetLocalApi, cloud_unique_id
+from .const import CARD_VERSION, CONF_API_KEY, CONF_MODE, DOMAIN, FRONTEND_URL, MODE_CLOUD
 from .coordinator import WinetCoordinator
 
 PLATFORMS = [Platform.SENSOR, Platform.SWITCH, Platform.CLIMATE, Platform.NUMBER]
@@ -47,6 +50,31 @@ class WinetRuntime:
 type WinetConfigEntry = ConfigEntry[WinetRuntime]
 
 
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Versione 1 -> 2: l'id delle voci cloud non contiene piu' la chiave API."""
+    if entry.version == 1:
+        new_unique_id = entry.unique_id
+        if entry.data.get(CONF_MODE) == MODE_CLOUD and entry.unique_id:
+            old = entry.unique_id
+            new_unique_id = cloud_unique_id(entry.data[CONF_API_KEY])
+            if old != new_unique_id:
+
+                @callback
+                def _update_entity(reg_entry: er.RegistryEntry) -> dict[str, str] | None:
+                    if reg_entry.unique_id.startswith(f"{old}_"):
+                        return {"new_unique_id": new_unique_id + reg_entry.unique_id[len(old):]}
+                    return None
+
+                await er.async_migrate_entries(hass, entry.entry_id, _update_entity)
+                dev_reg = dr.async_get(hass)
+                if device := dev_reg.async_get_device(identifiers={(DOMAIN, old)}):
+                    dev_reg.async_update_device(
+                        device.id, new_identifiers={(DOMAIN, new_unique_id)}
+                    )
+        hass.config_entries.async_update_entry(entry, unique_id=new_unique_id, version=2)
+    return True
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: WinetConfigEntry) -> bool:
     """Configura una stufa WINET."""
     session = async_get_clientsession(hass)
@@ -56,9 +84,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: WinetConfigEntry) -> boo
     if entry.data[CONF_MODE] == MODE_CLOUD:
         api = WinetCloudApi(session, entry.data[CONF_API_KEY])
     else:
-        local = WinetLocalApi(
-            session, entry.data[CONF_HOST], entry.options.get(CONF_POWER_OFFSET, False)
-        )
+        local = WinetLocalApi(session, entry.data[CONF_HOST])
         try:
             info = await local.async_get_info()
         except WinetApiError:

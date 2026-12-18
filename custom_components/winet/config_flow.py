@@ -15,13 +15,17 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
-from .api import WinetApiError, WinetCloudApi, WinetInvalidAuth, WinetLocalApi
+from .api import WinetApiError, WinetCloudApi, WinetInvalidAuth, WinetLocalApi, cloud_unique_id
 from .const import (
     CONF_API_KEY,
     CONF_MAX_POWER,
     CONF_MODE,
-    CONF_POWER_OFFSET,
     DEFAULT_MAX_POWER,
     DOMAIN,
     MODE_CLOUD,
@@ -32,7 +36,7 @@ from .const import (
 class WinetConfigFlow(ConfigFlow, domain=DOMAIN):
     """Configurazione guidata."""
 
-    VERSION = 1
+    VERSION = 2
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -83,7 +87,7 @@ class WinetConfigFlow(ConfigFlow, domain=DOMAIN):
             except WinetApiError:
                 errors["base"] = "cannot_connect"
             else:
-                await self.async_set_unique_id(f"cloud_{key}")
+                await self.async_set_unique_id(cloud_unique_id(key))
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title="WINET cloud",
@@ -92,7 +96,13 @@ class WinetConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="cloud",
-            data_schema=vol.Schema({vol.Required(CONF_API_KEY): str}),
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_API_KEY): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    )
+                }
+            ),
             errors=errors,
         )
 
@@ -122,8 +132,7 @@ class WinetOptionsFlow(OptionsFlow):
                         ),
                     ): vol.All(vol.Coerce(int), vol.Range(min=1, max=9)),
                     vol.Required(
-                        CONF_POWER_OFFSET,
-                        default=self.config_entry.options.get(CONF_POWER_OFFSET, False),
+                                            default=self.config_entry.options.get(CONF_POWER_OFFSET, False),
                     ): bool,
                 }
             ),

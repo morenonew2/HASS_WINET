@@ -16,6 +16,9 @@ from homeassistant.const import CONF_HOST
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
@@ -119,18 +122,27 @@ class WinetOptionsFlow(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         if user_input is not None:
+            user_input[CONF_MAX_POWER] = int(user_input[CONF_MAX_POWER])
             return self.async_create_entry(data=user_input)
 
+        current = int(
+            self.config_entry.options.get(CONF_MAX_POWER, DEFAULT_MAX_POWER)
+        )
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
                 {
                     vol.Required(
-                        CONF_MAX_POWER,
-                        default=self.config_entry.options.get(
-                            CONF_MAX_POWER, DEFAULT_MAX_POWER
-                        ),
-                    ): vol.All(vol.Coerce(int), vol.Range(min=1, max=9)),
+                        CONF_MAX_POWER, default=current
+                    ): NumberSelector(
+                        NumberSelectorConfig(
+                            min=1,
+                            max=9,
+                            step=1,
+                            mode=NumberSelectorMode.SLIDER,
+                        )
+                    ),
                 }
             ),
+            description_placeholders={"current": str(current)},
         )

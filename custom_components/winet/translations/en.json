@@ -11,11 +11,15 @@
       },
       "local": {
         "title": "Local connection",
-        "data": { "host": "Board IP address" }
+        "data": {
+          "host": "Board IP address"
+        }
       },
       "cloud": {
         "title": "Cloud connection",
-        "data": { "api_key": "API key" }
+        "data": {
+          "api_key": "API key"
+        }
       }
     },
     "error": {
@@ -30,7 +34,13 @@
     "step": {
       "init": {
         "title": "WINET options",
-        "data": { "max_power": "Maximum selectable power (1-9)" }
+        "data": {
+          "max_power": "Maximum selectable power (1-9)"
+        },
+        "description": "Currently set maximum power: **{current}**. This limits the highest level selectable from the card and the “Power level” entity. Set it to the number of levels of your stove (usually 5, up to 9 on some models).",
+        "data_description": {
+          "max_power": "Value from 1 to 9"
+        }
       }
     }
   },
@@ -50,21 +60,43 @@
           "unknown": "Unknown"
         }
       },
-      "status_description": { "name": "Status description" },
-      "power": { "name": "Power set" },
-      "air_temp": { "name": "Air temperature" },
-      "air_setpoint": { "name": "Air temperature setpoint" },
-      "water_temp": { "name": "Water temperature" },
-      "water_setpoint": { "name": "Water temperature setpoint" },
-      "flue_temp": { "name": "Flue gas temperature" },
-      "extractor_rpm": { "name": "Flue extractor speed" }
+      "status_description": {
+        "name": "Status description"
+      },
+      "power": {
+        "name": "Power set"
+      },
+      "air_temp": {
+        "name": "Air temperature"
+      },
+      "air_setpoint": {
+        "name": "Air temperature setpoint"
+      },
+      "water_temp": {
+        "name": "Water temperature"
+      },
+      "water_setpoint": {
+        "name": "Water temperature setpoint"
+      },
+      "flue_temp": {
+        "name": "Flue gas temperature"
+      },
+      "extractor_rpm": {
+        "name": "Flue extractor speed"
+      }
     },
     "switch": {
-      "power_switch": { "name": "Power" }
+      "power_switch": {
+        "name": "Power"
+      }
     },
     "number": {
-      "power_level": { "name": "Power level" },
-      "water_target": { "name": "Water temperature" }
+      "power_level": {
+        "name": "Power level"
+      },
+      "water_target": {
+        "name": "Water temperature"
+      }
     }
   }
 }

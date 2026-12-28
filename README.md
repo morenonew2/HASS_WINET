@@ -1,186 +1,196 @@
-# WINET per Home Assistant
+# WINET for Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg?style=flat-square)](https://hacs.xyz)
+🇬🇧 **English** · 🇮🇹 [Italiano](README.it.md)
+
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://hacs.xyz)
 [![Release](https://img.shields.io/github/v/release/morenonew2/HASS_WINET?style=flat-square)](https://github.com/morenonew2/HASS_WINET/releases)
 [![Validate](https://img.shields.io/github/actions/workflow/status/morenonew2/HASS_WINET/validate.yml?style=flat-square&label=validate)](https://github.com/morenonew2/HASS_WINET/actions)
 
-Integrazione per **stufe a pellet WINET** ([Stufasmart](http://stufasmart.it/)): controlla accensione, temperatura e potenza da Home Assistant, **in locale** (indirizzo IP della scheda) oppure tramite il **cloud WINET** (chiave API).
+Integration for **WINET pellet stoves** ([Stufasmart](http://stufasmart.it/)): control power on/off, temperature and power level from Home Assistant, **locally** (the board's IP address) or through the **WINET cloud** (API key).
 
-Include una **card dedicata** in stile pannello tecnico, che l'integrazione registra da sola: **nessuna dipendenza**, niente risorse da aggiungere a mano.
+It includes a **dedicated card** with five styles (technical, classic, modern, vintage, cast iron), registered automatically by the integration: **no dependencies**, no resources to add by hand.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-locale.png" alt="Card WINET, collegamento locale" width="300">
+  <img src="https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-locale.png" alt="WINET card, local connection" width="300">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-cloud.png" alt="Card WINET, collegamento cloud" width="300">
+  <img src="https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-cloud.png" alt="WINET card, cloud connection" width="300">
 </p>
-<p align="center"><sub>Anteprime con dati di esempio: a sinistra collegamento locale, a destra cloud.</sub></p>
+<p align="center"><sub>Previews with sample data: local connection on the left, cloud on the right.</sub></p>
 
-## Caratteristiche
+## Features
 
-- **Due modalità di collegamento**: locale (API HTTP della scheda) o cloud (`ws.cloudwinet.it`).
-- **Termostato** (`climate`) con temperatura ambiente e temperatura impostata (10–40 °C).
-- **Interruttore** di accensione e spegnimento.
-- **Potenza** regolabile, con il livello massimo scelto dalle opzioni (1–9).
-- **Sensori**: stato, potenza, temperatura aria e, in locale, acqua, fumi e giri dell'estrattore.
-- **Card `custom:winet-card`** inclusa, con colori diversi per ogni stato, quadrante a tacche, potenza a segmenti e telemetria.
-- Configurazione da interfaccia grafica, interfaccia in **italiano** e **inglese**.
+- **Two connection modes**: local (the board's HTTP API) or cloud (`ws.cloudwinet.it`).
+- **Thermostat** (`climate`) with room temperature and target temperature (10–40 °C).
+- **Switch** to turn the stove on and off.
+- **Power level** adjustable, with the maximum level chosen in the options (1–9).
+- **Sensors**: status, power, air temperature and, locally, water, flue gas and extractor speed.
+- **`custom:winet-card`** included, with a different color for each state, a graduated dial, segmented power and telemetry.
+- Set up from the UI; interface in **Italian** and **English**.
 
-## Installazione con HACS
+## Installation with HACS
 
-Serve [HACS](https://hacs.xyz) già installato.
+[HACS](https://hacs.xyz) must already be installed. The integration is in the HACS default list: you do not need to add any custom repository.
 
-1. Premi il pulsante, oppure in HACS apri il menu ⋮ → **Repository personalizzati**, incolla `https://github.com/morenonew2/HASS_WINET` e scegli la categoria **Integrazione**:
+1. In HACS search for **WINET (Stufasmart)** and press **Download**, or use the button:
 
-   [![Apri il repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=morenonew2&repository=HASS_WINET&category=integration)
+   [![Open the repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=morenonew2&repository=HASS_WINET&category=integration)
 
-2. Cerca **WINET (Stufasmart)** in HACS e premi **Scarica**.
-3. **Riavvia Home Assistant** (riavvio completo).
-4. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione** e cerca **WINET**.
+2. **Restart Home Assistant** (full restart).
+3. Go to **Settings → Devices & services → Add integration** and search for **WINET**.
 
-## Configurazione
+## Configuration
 
-All'aggiunta scegli come è collegata la stufa.
+When adding the integration, choose how the stove is connected.
 
-| Modalità | Cosa ti serve | Note |
+| Mode | What you need | Notes |
 |---|---|---|
-| **Locale** | L'indirizzo IP della scheda WINET | La stufa deve rispondere da Home Assistant. Conviene riservare l'IP nel router, così non cambia. |
-| **Cloud** | La chiave API della tua stufa nel cloud WINET ([dove trovarla](#dove-trovare-la-chiave-api-cloud)) | Funziona anche fuori dalla rete di casa. |
+| **Local** | The IP address of the WINET board | The stove must be reachable from Home Assistant. Reserve the IP in your router so it does not change. |
+| **Cloud** | The API key of your stove in the WINET cloud ([where to find it](#where-to-find-the-cloud-api-key)) | Also works outside your home network. |
 
-Nelle opzioni dell'integrazione (**Configura**) puoi impostare la **potenza massima selezionabile** (1–9). Dipende dal modello: molte stufe arrivano a 4, altre a 9.
+In the integration options (**Configure**) you can set the **maximum selectable power** (1–9). It depends on the model: many stoves go up to 4, others up to 9.
 
-### Dove trovare la chiave API cloud
+### Where to find the cloud API key
 
-La chiave API la mette a disposizione il servizio cloud WINET, nell'applicazione web collegata al tuo account.
+The API key is provided by the WINET cloud service, in the web application linked to your account.
 
-1. Accedi su [www.cloudwinet.it](https://www.cloudwinet.it) con lo stesso account (gratuito) che usi per la stufa nell'app **WiNET+**. Se non ce l'hai, crealo e aggiungi il modulo con il suo numero seriale o MAC, scritti sull'etichetta del modulo.
-2. Nella pagina con l'**elenco dei dispositivi**, clicca sul **nome della tua stufa**.
-3. Nella pagina che si apre trovi la **chiave API** (una stringa lunga di lettere e numeri). Copiala.
-4. In Home Assistant: **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → WINET → Cloud** e incolla la chiave. Il campo è nascosto, come una password.
+1. Sign in at [www.cloudwinet.it](https://www.cloudwinet.it) with the same (free) account you use for the stove in the **WiNET+** app. If you do not have one, create it and add the module with its serial number or MAC address, printed on the module label.
+2. On the **device list** page, click the **name of your stove**.
+3. The page that opens shows the **API key** (a long string of letters and numbers). Copy it.
+4. In Home Assistant: **Settings → Devices & services → Add integration → WINET → Cloud** and paste the key. The field is hidden, like a password.
 
-La chiave dà accesso ai comandi della stufa: non condividerla né pubblicarla. Dove si trova è indicato nella [documentazione Stufasmart sui servizi API](https://stufasmart.it/documentazione-tecnica/servizi-api/).
+The key gives access to the stove's controls: do not share or publish it. See also the [Stufasmart documentation on API services](https://stufasmart.it/documentazione-tecnica/servizi-api/) (in Italian).
 
-## Entità
+## Entities
 
-| Entità | Locale | Cloud | Descrizione |
+| Entity | Local | Cloud | Description |
 |---|:---:|:---:|---|
-| `climate` (nome del dispositivo) | ✅ | ✅ | Temperatura ambiente e impostata, accensione e spegnimento |
-| `switch` Accensione | ✅ | ✅ | Acceso per *acceso*, *attesa fiamma* e *stand-by* |
-| `number` Potenza | ✅ | ✅ | Livello di potenza, da 1 al massimo scelto |
-| `number` Temperatura acqua | ✅ | – | Temperatura acqua impostata (40–80 °C) |
-| `sensor` Stato | ✅ | ✅ | Stato della stufa (vedi sotto) |
-| `sensor` Potenza impostata | ✅ | ✅ | Livello di potenza attuale |
-| `sensor` Temperatura aria / impostata | ✅ | ✅ | Ambiente e obiettivo |
-| `sensor` Temperatura acqua / impostata | ✅ | – | Solo stufe con circuito acqua |
-| `sensor` Temperatura fumi | ✅ | – | |
-| `sensor` Giri estrattore fumi | ✅ | – | |
-| `sensor` Descrizione stato | ✅ | – | Testo diagnostico della scheda |
+| `climate` (device name) | ✅ | ✅ | Room and target temperature, power on/off |
+| `switch` Power | ✅ | ✅ | On for *on*, *flame wait* and *stand-by* |
+| `number` Power level | ✅ | ✅ | Power level, from 1 to the chosen maximum |
+| `number` Water temperature | ✅ | – | Target water temperature (40–80 °C) |
+| `sensor` Status | ✅ | ✅ | Stove status (see below) |
+| `sensor` Set power | ✅ | ✅ | Current power level |
+| `sensor` Air / target temperature | ✅ | ✅ | Room and target |
+| `sensor` Water / target temperature | ✅ | – | Only stoves with a water circuit |
+| `sensor` Flue gas temperature | ✅ | – | |
+| `sensor` Flue extractor speed | ✅ | – | |
+| `sensor` Status description | ✅ | – | Diagnostic text from the board |
 
-Gli id delle entità dipendono dal nome del dispositivo (per esempio `sensor.winet_cloud_stato`). Li trovi in **Impostazioni → Dispositivi e servizi → WINET**.
+Entity ids depend on the device name (for example `sensor.winet_cloud_stato`). Find them in **Settings → Devices & services → WINET**.
 
-## Stati
+## States
 
-![Stati della stufa](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/stati.png)
+![Stove states](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/stati.png)
 
-Il sensore **Stato** usa gli stessi valori nelle due modalità:
+The **Status** sensor uses the same values in both modes:
 
-| Stato | Colore | Locale | Cloud |
+| State | Color | Local | Cloud |
 |---|---|:---:|:---:|
-| Spento | grigio | 0 | 0 |
-| Attesa fiamma | giallo | – | 1, 2 |
-| Acceso | arancio | 1 | 3, 4 |
-| Stand-by | azzurro | – | 5 |
-| Pulizia finale | verde acqua | 2 | 6 |
-| Pulizia braciere | verde acqua | – | 7 |
-| Allarme | rosso | 3 | 8, 9 |
-| Non gestito | grigio | 4 | – |
-| Sconosciuto | grigio | altri | altri |
+| Off | grey | 0 | 0 |
+| Flame wait | yellow | – | 1, 2 |
+| On | orange | 1 | 3, 4 |
+| Stand-by | light blue | – | 5 |
+| Final cleaning | teal | 2 | 6 |
+| Burn pot cleaning | teal | – | 7 |
+| Alarm | red | 3 | 8, 9 |
+| Not handled | grey | 4 | – |
+| Unknown | grey | other | other |
 
-I numeri sono i codici restituiti dalla scheda o dal cloud.
+The numbers are the codes returned by the board or the cloud.
 
 ## Card
 
-La card è inclusa e si registra da sola. Aggiungila dalla dashboard con **Aggiungi scheda → WINET**: si apre l'editor visuale, dove scegli stufa, **stile** e opzioni senza scrivere YAML.
+The card is included and registers itself. Add it from the dashboard with **Add card → WINET**: the visual editor opens, where you choose the stove, the **style** and the options without writing YAML.
 
-### Due stili
+### Five styles
+
+Choose from the visual editor, or with `style:` in YAML.
 
 | `style: classico` | `style: tecnico` (default) |
 |---|---|
-| ![Stile classico](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-classico.png) | ![Stile tecnico](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-locale.png) |
-| Segue il tema chiaro/scuro di Home Assistant. Stufa a pellet disegnata, con fiamma animata che cambia con stato e potenza | Pannello scuro in stile HUD |
+| ![Classic style](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-classico.png) | ![Technical style](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-locale.png) |
+| Follows the Home Assistant light/dark theme. Drawn pellet stove with an animated flame that changes with state and power | Dark HUD-style panel |
 
-Nello stile classico la fiamma si spegne a stufa ferma, è piccola in attesa fiamma e stand-by, cresce con la potenza e diventa un bagliore rosso in caso di allarme.
+| `style: moderno` | `style: vintage` | `style: ghisa` |
+|---|---|---|
+| ![Modern style](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-moderno.png) | ![Vintage style](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-vintage.png) | ![Cast iron style](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/card-ghisa.png) |
+| Minimal temperature ring. Follows the light/dark theme | Analog brass dial on wood, bulbs for the power level | Vintage cast-iron stove with an animated flame, warm-air pipes and gauges for air, flue gas, water and extractor, with thermostat, power selector and a vintage on/off switch |
 
-![Stati dello stile classico](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/stati-classico.png)
+On the drawn stoves (classic and cast iron) the flame goes out when the stove is off, is small during flame wait and stand-by, grows with the power level and turns into a red glow on alarm.
 
-Da YAML:
+![Classic style states](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/stati-classico.png)
+
+![Cast iron style states](https://raw.githubusercontent.com/morenonew2/HASS_WINET/main/docs/images/stati-ghisa.png)
+
+In YAML:
 
 ```yaml
 type: custom:winet-card
 style: classico
 ```
 
-Se hai più di una stufa, indica quale:
+If you have more than one stove, say which one:
 
 ```yaml
 type: custom:winet-card
 style: classico
 entity: climate.winet_cloud
-name: Stufa sala
+name: Living room stove
 ```
 
-| Opzione | Descrizione |
+| Option | Description |
 |---|---|
-| `entity` | Entità `climate` della stufa. Facoltativa: senza, usa la prima stufa WINET trovata |
-| `style` | `tecnico` (default) o `classico` |
-| `name` | Titolo della card |
-| `show_image` | `true` mostra la miniatura della stufa nell'intestazione (solo stile tecnico) |
-| `show_water` | `false` nasconde la temperatura acqua |
-| `confirm` | `false` toglie la conferma su accendi/spegni |
+| `entity` | The stove's `climate` entity. Optional: without it, the first WINET stove found is used |
+| `style` | `tecnico` (default), `classico`, `moderno`, `vintage` or `ghisa` |
+| `name` | Card title |
+| `show_image` | `true` shows the stove thumbnail in the header (technical style only) |
+| `show_water` | `false` hides the water temperature |
+| `confirm` | `false` removes the confirmation on power on/off |
 
-**Come si usa**
-- **− / +** cambiano la temperatura impostata. Più click di fila partono come un'unica chiamata alla stufa.
-- Toccando un **segmento di potenza** imposti subito quel livello.
-- Toccando la temperatura, lo stato o un riquadro di telemetria si apre la finestra di Home Assistant con il **grafico storico**.
-- **ACCENDI / SPEGNI** chiede conferma.
+**How to use it**
+- **− / +** change the target temperature. Several clicks in a row are sent as a single call to the stove.
+- Tapping a **power segment** sets that level immediately.
+- Tapping the temperature, the status or a telemetry tile opens the Home Assistant dialog with the **history graph**.
+- **TURN ON / TURN OFF** asks for confirmation.
 
-Dopo l'installazione, o dopo un aggiornamento, fai **CTRL-F5** nel browser per ricaricare la card.
+After installing or updating, press **CTRL-F5** in the browser to reload the card.
 
-## Esempio: avviso in caso di allarme
+## Example: alarm notification
 
-Crea un'automazione (sostituisci l'entità e il servizio di notifica con i tuoi):
+Create an automation (replace the entity and the notify service with yours):
 
 ```yaml
-alias: Stufa in allarme
+alias: Stove alarm
 triggers:
   - trigger: state
     entity_id: sensor.winet_cloud_stato
     to: alarm
 actions:
-  - action: notify.mobile_app_telefono
+  - action: notify.mobile_app_phone
     data:
-      title: Stufa WINET
-      message: La stufa è in allarme
+      title: WINET stove
+      message: The stove is in alarm
 ```
 
-## Risoluzione dei problemi
+## Troubleshooting
 
-**"Impossibile comunicare con la stufa"**
-In locale: apri `http://<IP-della-scheda>/api/global` dal browser di un PC nella stessa rete. Se non risponde, la scheda è spenta, scollegata dal Wi-Fi o ha cambiato indirizzo. Controlla l'IP nel router.
+**"Cannot communicate with the stove"**
+Local mode: open `http://<board-IP>/api/global` in the browser of a PC on the same network. If it does not answer, the board is off, disconnected from Wi-Fi or has changed address. Check the IP in your router.
 
-**"Chiave API non valida"** (cloud)
-Controlla la chiave e riprova: deve essere quella associata alla tua stufa nel cloud WINET.
+**"Invalid API key"** (cloud)
+Check the key and try again: it must be the one linked to your stove in the WINET cloud.
 
-**La card non compare o dice "Custom element not found"**
-1. Controlla in HACS che WINET sia installato e che Home Assistant sia stato riavviato.
-2. Controlla che l'integrazione sia aggiunta in **Dispositivi e servizi**: la card si registra solo quando l'integrazione è attiva.
-3. Apri `https://<tuo-home-assistant>/winet_static/winet-card.js`: deve mostrare codice JavaScript. Se dà *404*, l'integrazione non è partita.
-4. Fai **CTRL-F5** sulla dashboard.
+**The card does not show up or says "Custom element not found"**
+1. Check in HACS that WINET is installed and that Home Assistant has been restarted.
+2. Check that the integration is added under **Devices & services**: the card registers only while the integration is active.
+3. Open `https://<your-home-assistant>/winet_static/winet-card.js`: it must show JavaScript code. If it gives *404*, the integration did not start.
+4. Press **CTRL-F5** on the dashboard.
 
-**Dopo un aggiornamento la card è vecchia**
-Fai CTRL-F5. Se serve, svuota la cache del browser.
+**After an update the card is old**
+Press CTRL-F5. If needed, clear the browser cache.
 
-**Registri dettagliati**
-Per cercare un errore, in **Impostazioni → Sistema → Registri** filtra per `winet`. Per più dettagli aggiungi a `configuration.yaml`:
+**Detailed logs**
+To look for an error, in **Settings → System → Logs** filter for `winet`. For more detail add to `configuration.yaml`:
 
 ```yaml
 logger:
@@ -188,18 +198,18 @@ logger:
     custom_components.winet: debug
 ```
 
-### Si attiva il programmatore orario quando cambio la potenza
+### The timer programmer turns on when I change the power
 
-Su alcune schede (per esempio Micronova I023) la potenza viene letta come 128 + livello (129–133 per 1–5) quando il programmatore orario è spento, e l'integrazione la mostra da 1 a 5. Cambiando la potenza dall'API locale (`/api/power/N`, l'unico comando documentato da Stufasmart, valori 1–5) la scheda può però attivare il programmatore orario (`UT04 = on`): succede anche con l'app ufficiale se si scrive il valore semplice. La stufa varia comunque la potenza. Per spegnere il programmatore usa il pannello della stufa (`UT04 = off`). Il problema è nel comportamento della scheda e va segnalato a Stufasmart.
+On some boards (for example Micronova I023) the power is read as 128 + level (129–133 for 1–5) while the timer programmer is off, and the integration shows it as 1 to 5. When the power is changed through the local API (`/api/power/N`, the only command documented by Stufasmart, values 1–5) the board may switch the timer programmer on (`UT04 = on`): this also happens with the official app if the plain value is written. The stove still changes its power. To turn the programmer off use the stove's panel (`UT04 = off`). The issue is in the board's behavior and should be reported to Stufasmart.
 
-## Dal vecchio package YAML
+## From the old YAML package
 
-Prima della versione 1.0.3 il repository conteneva un *package* YAML con una vista Lovelace da copiare a mano. Non è più mantenuto: con l'integrazione non servono più `rest`, `rest_command`, `input_*` né le automazioni del package. Se lo usi ancora, rimuovilo prima di aggiungere l'integrazione. Resta consultabile nella cronologia dei commit di questo repository.
+Before version 1.0.3 the repository contained a YAML *package* with a Lovelace view to copy by hand. It is no longer maintained: with the integration you no longer need `rest`, `rest_command`, `input_*` or the package's automations. If you still use it, remove it before adding the integration. It remains available in the repository's commit history.
 
-## Note
+## Notes
 
-Progetto non ufficiale, non affiliato a Stufasmart né a WINET. I nomi e i marchi appartengono ai rispettivi proprietari. Il collegamento cloud usa le API del servizio cloud WINET, che possono cambiare senza preavviso.
+Unofficial project, not affiliated with Stufasmart or WINET. Names and trademarks belong to their respective owners. The cloud connection uses the WINET cloud service's APIs, which may change without notice.
 
-## Supporta il mio lavoro
+## Support my work
 
-[![paypal](https://www.paypalobjects.com/it_IT/i/btn/btn_donate_SM.gif)](https://www.paypal.com/donate/?business=mletardi@gmail.com&item_number=Importo+suggerito:+€+2.00+EUR&currency_code=EUR)
+[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/donate/?business=mletardi@gmail.com&item_number=Suggested+amount:+€+2.00+EUR&currency_code=EUR)

@@ -7,7 +7,7 @@ from datetime import timedelta
 DOMAIN = "winet"
 
 FRONTEND_URL = "/winet_static"
-CARD_VERSION = "1.1.6"
+CARD_VERSION = "1.1.8"
 
 CONF_MODE = "mode"
 MODE_LOCAL = "local"

@@ -2,7 +2,7 @@
 
 🇬🇧 [English](README.md) · 🇮🇹 **Italiano**
 
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://hacs.xyz)
+[![Marketplace](https://img.shields.io/badge/Marketplace-HACS-41BDF5.svg?style=flat-square)](https://hacs.xyz)
 [![Release](https://img.shields.io/github/v/release/morenonew2/HASS_WINET?style=flat-square)](https://github.com/morenonew2/HASS_WINET/releases)
 [![Validate](https://img.shields.io/github/actions/workflow/status/morenonew2/HASS_WINET/validate.yml?style=flat-square&label=validate)](https://github.com/morenonew2/HASS_WINET/actions)
 
@@ -27,16 +27,18 @@ Include una **card dedicata** con cinque stili (tecnico, classico, moderno, vint
 - **Card `custom:winet-card`** inclusa, con colori diversi per ogni stato, quadrante a tacche, potenza a segmenti e telemetria.
 - Configurazione da interfaccia grafica, interfaccia in **italiano** e **inglese**.
 
-## Installazione con HACS
+## Installazione
 
-Serve [HACS](https://hacs.xyz) già installato. L'integrazione è nell'elenco predefinito di HACS: non devi aggiungere nessun repository.
+L'integrazione è nel **Marketplace** di Home Assistant (si chiamava **HACS** prima di Home Assistant 2026.11): non devi aggiungere nessun repository personalizzato.
 
-1. In HACS cerca **WINET (Stufasmart)** e premi **Scarica**, oppure usa il pulsante:
+- **Home Assistant 2026.11 o successivo:** il Marketplace è già integrato. Apri **Impostazioni → Marketplace**, cerca **WINET (Stufasmart)** e installa.
+- **Versioni precedenti:** serve [HACS](https://hacs.xyz) installato. Cerca **WINET (Stufasmart)** in HACS e premi **Scarica**.
 
-   [![Apri il repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=morenonew2&repository=HASS_WINET&category=integration)
+Oppure usa il pulsante:
 
-2. **Riavvia Home Assistant** (riavvio completo).
-3. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione** e cerca **WINET**.
+[![Apri il repository nel Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=morenonew2&repository=HASS_WINET&category=integration)
+
+Poi **riavvia Home Assistant** se richiesto, vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione** e cerca **WINET**.
 
 ## Configurazione
 
@@ -181,7 +183,7 @@ In locale: apri `http://<IP-della-scheda>/api/global` dal browser di un PC nella
 Controlla la chiave e riprova: deve essere quella associata alla tua stufa nel cloud WINET.
 
 **La card non compare o dice "Custom element not found"**
-1. Controlla in HACS che WINET sia installato e che Home Assistant sia stato riavviato.
+1. Controlla nel Marketplace (o in HACS) che WINET sia installato e che Home Assistant sia stato riavviato.
 2. Controlla che l'integrazione sia aggiunta in **Dispositivi e servizi**: la card si registra solo quando l'integrazione è attiva.
 3. Apri `https://<tuo-home-assistant>/winet_static/winet-card.js`: deve mostrare codice JavaScript. Se dà *404*, l'integrazione non è partita.
 4. Fai **CTRL-F5** sulla dashboard.
@@ -212,4 +214,4 @@ Progetto non ufficiale, non affiliato a Stufasmart né a WINET. I nomi e i march
 
 ## Supporta il mio lavoro
 
-[![paypal](https://www.paypalobjects.com/it_IT/i/btn/btn_donate_SM.gif)](https://www.paypal.com/donate/?business=mletardi@gmail.com&item_number=Importo+suggerito:+€+2.00+EUR&currency_code=EUR)
+[![paypal](https://www.paypalobjects.com/it_IT/i/btn/btn_donate_SM.gif)](https://paypal.me/mletardi)
